@@ -1,4 +1,4 @@
-# CSIT332 ML Course Project — Component A, Group 1
+# CSIT332 ML Course Project — Component A, Group 7
 
 ## Members
 - Ibrahim Shelukindo
