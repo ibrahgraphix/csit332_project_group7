@@ -1,5 +1,0 @@
-adult, bank_marketing, online_shoppers, credit_default, magic_gamma, porto_seguro, aps_failure, miniboone, nomao, higgs
-  numpy==2.4.6
-  pandas==2.2.3
-  python==3.13.18
-  scikit-learn==1.6.1
