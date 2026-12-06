@@ -1,0 +1,11 @@
+dataset_id,final_rows,final_features,prevalence,split_seed,pool_rows,test_rows,smallest_feasible_sample_size
+adult,45222,80,0.248,332,31655,13567,50
+bank_marketing,45211,41,0.117,332,31647,13564,50
+online_shoppers,12330,67,0.155,332,8631,3699,50
+credit_default,30000,30,0.221,332,21000,9000,50
+magic_gamma,19020,10,0.352,332,13314,5706,50
+mammography,11183,6,0.023,332,7828,3355,500
+rain_australia,142193,62,0.224,332,99535,42658,50
+letter_recognition,20000,16,0.194,332,14000,6000,50
+connect4,67557,84,0.342,332,47289,20268,50
+avila,10430,10,0.411,332,7301,3129,50

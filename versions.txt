@@ -1,0 +1,5 @@
+adult, bank_marketing, online_shoppers, credit_default, magic_gamma, mammography, rain_australia, letter_recognition, connect4, avila
+  numpy==2.5.3
+  pandas==3.0.5
+  python==3.13.18
+  scikit-learn==1.9.1
