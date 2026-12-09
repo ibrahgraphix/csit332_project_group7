@@ -8,6 +8,14 @@
 ## Component A — The Engine
 We supply the datasets the project runs on. Datasets are not uploaded; each script downloads its own data.
 
+## Week 4 joint task with Group 1 (divergence)
+- `divergence/make_divergence_table.py` builds our rows of `divergence_table.csv` (columns: source, raw_rows, final_rows, final_features, prevalence, binarisation, missing_values, encoding, dropped_columns) for the 7 shared datasets from the logs the prepare scripts write.
+- `divergence/divergence_auc.py` runs Task 2 (logistic regression and gradient boosting in a StandardScaler pipeline; pool capped at a stratified 20,000, test at a stratified 10,000, seed 332) and writes our `divergence_auc.csv`. Component B's exact settings must be put in the script and `SETTINGS_CONFIRMED` set to True before the numbers are used.
+- `divergence/decision_notes_g7.md` names the decision behind each difference and which choice we think is better justified.
+- `RUN_WEEK4_COLAB.md` shows how to run it all in Google Colab (the five OpenML datasets cannot be downloaded from every environment).
+- `week4_shared_datasets/scripts/` holds our versions of the five shared OpenML datasets (Porto Seguro, APS Failure, MiniBooNE, Nomao, Higgs). They are Week 4 only: they are not in the Week 3 manifest, which stays at our ten assigned datasets. Adult and Bank Marketing, the other two shared datasets, are in `scripts/` as before.
+- Task 3: Group 5 regenerates Online Shoppers from our script; its MD5 must match `manifest.csv`.
+
 ## Week 3 hand-over
 - `manifest.csv` — one row per prepared dataset (10 rows): dataset_id, script, source, final_rows, final_features, prevalence, split_file, split_seed, md5, prepared_by.
 - `scripts/` — ten preparation scripts, plus `make_handover.py`, which builds the manifest, profile table and cleaning decisions from the logs the scripts write.
