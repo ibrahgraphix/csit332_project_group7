@@ -12,7 +12,7 @@ import csv, os, sys, time
 import numpy as np
 import pandas as pd
 import sklearn
-from sklearn.ensemble import GradientBoostingClassifier
+from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import roc_auc_score
 from sklearn.model_selection import train_test_split
@@ -20,15 +20,18 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 # ---------------------------------------------------------------------------------------------
-# COMPONENT B'S SETTINGS. The instructions say "exactly Component B's settings". Replace the two
-# dictionaries below with B's values and set SETTINGS_CONFIRMED = True. Until then every row is
-# written with settings_confirmed = False, so these numbers are never mistaken for the real ones.
-SETTINGS_CONFIRMED = False
-LR_PARAMS = dict(max_iter=1000)       # PLACEHOLDER, not confirmed
-GB_PARAMS = dict(random_state=0)      # PLACEHOLDER, not confirmed
+# COMPONENT B'S SETTINGS, copied from build_results.py in rk4500/CSIT332-Component-B:
+#   LogisticRegression(C=1.0, max_iter=1000, random_state=0)
+#   HistGradientBoostingClassifier(max_iter=100, random_state=0)      (not GradientBoostingClassifier)
+#   TEST_CAP_SIZE = 10_000, TEST_CAP_SEED = 332
+# The 20,000-row pool cap uses seed 42, the same single-run seed Group 1 used, so the two groups'
+# numbers are comparable.
+SETTINGS_CONFIRMED = True
+LR_PARAMS = dict(C=1.0, max_iter=1000, random_state=0)
+GB_PARAMS = dict(max_iter=100, random_state=0)
 # ---------------------------------------------------------------------------------------------
 POOL_CAP, TEST_CAP = 20000, 10000
-SAMPLE_SEED = 332                      # fixed seed for the two stratified caps
+POOL_SEED, TEST_SEED = 42, 332
 GROUP = "G7"
 SHARED = ["adult", "bank_marketing", "porto_seguro", "aps_failure", "miniboone", "nomao", "higgs"]
 
@@ -42,16 +45,16 @@ dest = dest or os.path.join(OUT, "divergence")
 os.makedirs(dest, exist_ok=True)
 
 
-def capped(idx, y, cap):
+def capped(idx, y, cap, seed):
     """All of idx if it is small enough, otherwise a stratified random sample of `cap` rows."""
     if len(idx) <= cap:
         return np.asarray(idx)
-    keep, _ = train_test_split(np.asarray(idx), train_size=cap, stratify=y[idx], random_state=SAMPLE_SEED)
+    keep, _ = train_test_split(np.asarray(idx), train_size=cap, stratify=y[idx], random_state=seed)
     return np.sort(keep)
 
 
 def model(kind):
-    est = LogisticRegression(**LR_PARAMS) if kind == "logreg" else GradientBoostingClassifier(**GB_PARAMS)
+    est = LogisticRegression(**LR_PARAMS) if kind == "logreg" else HistGradientBoostingClassifier(**GB_PARAMS)
     return make_pipeline(StandardScaler(), est)
 
 
@@ -71,7 +74,7 @@ for name in names:
     assert len(split) == len(df), f"{name}: split file and data have different lengths"
     pool = split.index[split["split"] == "pool"].to_numpy()
     test = split.index[split["split"] == "test"].to_numpy()
-    tr, te = capped(pool, y, POOL_CAP), capped(test, y, TEST_CAP)
+    tr, te = capped(pool, y, POOL_CAP, POOL_SEED), capped(test, y, TEST_CAP, TEST_SEED)
     for kind in ("logreg", "gb"):
         t0 = time.time()
         m = model(kind).fit(X[tr], y[tr])
