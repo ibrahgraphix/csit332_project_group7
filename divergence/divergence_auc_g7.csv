@@ -1,0 +1,15 @@
+dataset_id,group,classifier,n_train,train_positives,n_test,test_positives,auc,settings_confirmed,sklearn
+adult,G7,logreg,20000,4957,10000,2478,0.9035,True,1.6.1
+adult,G7,gb,20000,4957,10000,2478,0.9279,True,1.6.1
+bank_marketing,G7,logreg,20000,2340,10000,1170,0.7635,True,1.6.1
+bank_marketing,G7,gb,20000,2340,10000,1170,0.7920,True,1.6.1
+porto_seguro,G7,logreg,20000,729,10000,364,0.6036,True,1.6.1
+porto_seguro,G7,gb,20000,729,10000,364,0.6180,True,1.6.1
+aps_failure,G7,logreg,20000,362,10000,181,0.9343,True,1.6.1
+aps_failure,G7,gb,20000,362,10000,181,0.9864,True,1.6.1
+miniboone,G7,logreg,20000,5631,10000,2815,0.9638,True,1.6.1
+miniboone,G7,gb,20000,5631,10000,2815,0.9801,True,1.6.1
+nomao,G7,logreg,20000,5713,10000,2856,0.9880,True,1.6.1
+nomao,G7,gb,20000,5713,10000,2856,0.9943,True,1.6.1
+higgs,G7,logreg,20000,9428,10000,4714,0.6811,True,1.6.1
+higgs,G7,gb,20000,9428,10000,4714,0.7926,True,1.6.1
