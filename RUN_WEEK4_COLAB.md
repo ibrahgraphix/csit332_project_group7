@@ -15,6 +15,5 @@ from google.colab import files
 files.download("week4_results.zip")
 ```
 
-3. Before step 2, open `g7/divergence/divergence_auc.py` and replace `LR_PARAMS`, `GB_PARAMS` with Component B's
-   settings, and set `SETTINGS_CONFIRMED = True`. Without that, the AUC file is marked `settings_confirmed = False`.
+3. The AUC script already uses Component B's settings (HistGradientBoostingClassifier, pool seed 42, test seed 332), so nothing to edit.
 4. Send me what the cell prints (and the zip) and I will check it against Group 1's table.
